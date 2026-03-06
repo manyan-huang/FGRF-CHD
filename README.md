@@ -6,8 +6,8 @@ This repository is an application of the Family-Based Genetic Random Field (FGRF
 
 FGRF (Family-Based Genetic Random Field) implements region-level association tests that decompose the model into:
 
-- **Between-family component **: captures genetic similarity between different families
-- **Within-family component **: captures genetic similarity within same families 
+- **Between-family component**: captures genetic similarity between different families
+- **Within-family component**: captures genetic similarity within same families 
 
 Two main variants are provided:
 
@@ -19,13 +19,13 @@ Two main variants are provided:
 
 ## Workflow
 
-**Step 1 — PCA (`related_pca.R`)**
+**Step 1 - PCA (`related_pca.R`)**
 LD-prune genotypes and compute kinship-adjusted PCA using PC-AiR (GENESIS). Outputs `discv_pca_pruned.RData`.
 
-**Step 2 — Association Analysis (`FGRF-O_analysis.R` or `FGRF-F_analysis.R`)**
+**Step 2 - Association Analysis (`FGRF-O_analysis.R` or `FGRF-F_analysis.R`)**
 Load phenotype and covariate data, fit the null model, and run gene-region tests across all regions defined in `refGene.merged.rm.bed`. Core statistical functions are implemented in `FGRF-O_method.R` / `FGRF-F_method.R`, with region-level application wrappers in `FGRF-O_functions.R` / `FGRF-F_functions.R`.
 
-**Step 3 — Results (`FGRF_O_results_analysis.R` or `FGRF-F_results_analysis.R`)**
+**Step 3 - Results (`FGRF_O_results_analysis.R` or `FGRF-F_results_analysis.R`)**
 Parse results from discovery and replication cohorts, combine p-values, and generate QQ and Manhattan plots.
 
 ## Dependencies
