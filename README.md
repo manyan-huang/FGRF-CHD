@@ -19,6 +19,18 @@ Two main variants are provided:
 
 ## Workflow
 
+**Step 0 - Data Preprocessing (`data preprocessing/`)**
+Prepare genotype, phenotype and covariate data before running FGRF. 
+
+| Script | Description |
+|--------|-------------|
+| `01_QC_plink.sh` | Quality control on raw genotype data |
+| `02_define_study_cohorts.R` | Separates families into discovery and replication cohorts |
+| `03_prepare_phenotype.R` | Assigns case/control phenotype per family member including parental CHD status|
+| `04_pca.R` | Kinship-adjusted principal component analysis for population stratification control|
+| `05_covariates_imputation.R` | Recodes and imputes covariates|
+| `06_combine_cov_pca.R` | Merges imputed covariates with top PCs|
+
 **Step 1 - PCA (`related_pca.R`)**
 LD-prune genotypes and compute kinship-adjusted PCA using PC-AiR (GENESIS). Outputs `discv_pca_pruned.RData`.
 
